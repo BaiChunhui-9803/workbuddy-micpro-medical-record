@@ -1,0 +1,23 @@
+# Real patient records & local cache (never commit clinical notes)
+*病历*.md
+最新病历.md
+今日病历合集.md
+processed_ids.txt
+自动化任务提示词_直接复制.txt
+*.docx
+
+# Audio recordings
+*.wav
+*.ogg
+*.mp3
+*.m4a
+
+# WorkBuddy credentials & token caches
+settings.json
+.token_cache.json
+context_tokens.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
