@@ -1,0 +1,9 @@
+{
+  "name": "syncWorkBuddy",
+  "version": "1.0.0",
+  "description": "定时通过 Tailscale Funnel 轮询本机 WorkBuddy 资料库网桥，入库并触发订阅消息/Webhook 推送",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

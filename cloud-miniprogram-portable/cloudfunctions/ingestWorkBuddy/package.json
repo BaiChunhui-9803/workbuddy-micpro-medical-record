@@ -1,0 +1,9 @@
+{
+  "name": "ingestWorkBuddy",
+  "version": "1.0.0",
+  "description": "可选 Push 模式入口：接收本机 sync_push.py 主动上传的新文件并入库/推送",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

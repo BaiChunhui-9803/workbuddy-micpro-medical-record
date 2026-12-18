@@ -1,4 +1,14 @@
-# 影石 Mic Pro × WorkBuddy × 微信 ClawBot 病历助手（路线 1）
+# 影石 Mic Pro × WorkBuddy × 微信（ClawBot / 纯云端小程序）病历助手
+
+> **新增 v2.0 纯云端版（方案 B · 推荐给朋友独立部署）**：**电脑关机也能跑！** WorkBuddy 云端 **0 部署、无本地依赖**，由好友自己的微信小程序 + 腾讯云 CloudBase 承担全部增量去重、Skill 规范懒加载、4 色巡检倒计时与微信通知推送，数据 100% 物理独立隔离。
+>
+> - **直接下载打包版本（Release）**：[前往 Releases 下载 `workbuddy-ai-hub-portable.zip`](https://github.com/BaiChunhui-9803/workbuddy-micpro-medical-record/releases/latest)
+> - **完整部署手册与 9 项 ID/密钥标注**：[cloud-miniprogram-portable/DEPLOY_GUIDE.md](cloud-miniprogram-portable/DEPLOY_GUIDE.md)
+> - **Windows 一键参数回填与提示词生成脚本**：[cloud-miniprogram-portable/scripts/init_for_friend.ps1](cloud-miniprogram-portable/scripts/init_for_friend.ps1)
+
+---
+
+## v1.0 路线 1：桌面端 WorkBuddy + 微信 ClawBot（本地预生成 + 1 秒秒取）
 
 > **一句话介绍**：用 **影石 Insta360 Mic Pro 升级版** 采集临床问诊病史，由电脑端 **WorkBuddy 后台定时提前写好病历落盘**，医生在手机 **微信 ClawBot** 发「**病历**」两字 **1 秒秒收** 结构化纯文本病历，直接长按复制进医院 HIS 系统；**同时支持无麦克风硬件时的微信语音 / 文字 / 定时投递全链路自测**。
 

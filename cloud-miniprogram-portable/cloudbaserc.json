@@ -1,0 +1,5 @@
+{
+  "envId": "REPLACE_WITH_YOUR_CLOUDBASE_ENV_ID",
+  "version": "2.0",
+  "functionRoot": "./cloudfunctions"
+}

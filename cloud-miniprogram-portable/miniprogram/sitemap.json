@@ -1,0 +1,4 @@
+{
+  "desc": "WorkBuddy 资料库小程序默认仅用于个人资料查看与同步",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

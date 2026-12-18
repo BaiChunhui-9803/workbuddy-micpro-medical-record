@@ -1,0 +1,81 @@
+const now = Date.now();
+
+const MOCK_FILES = [
+  {
+    fileId: 'mock_01',
+    name: 'yys_爬塔全梯度配速一图流.png',
+    category: 'infographic',
+    categoryLabel: '一图流 / 海报',
+    ext: '.png',
+    size: 2248120,
+    mtimeMs: now - 12 * 60 * 1000,
+    session: 'WorkBuddy/Claw',
+    isImage: true,
+    isRead: false,
+    snippet: '阴阳师活动爬塔三梯度阵容一图流（含网易官方头像与友人帐阵容码）',
+    previewText: '',
+  },
+  {
+    fileId: 'mock_02',
+    name: '15号患者_门诊初诊病历.md',
+    category: 'medical',
+    categoryLabel: '病历 / 问诊',
+    ext: '.md',
+    size: 1480,
+    mtimeMs: now - 35 * 60 * 1000,
+    session: 'WorkBuddy/Claw',
+    isImage: false,
+    isRead: false,
+    snippet: '【主诉】反复上腹隐痛3天 【现病史】空腹加重，偶伴反酸烧心……',
+    previewText:
+      '【接诊编号 / 时间】\n15号 / 2026-12-16 15:40\n\n【主诉】\n反复上腹隐痛 3 天\n\n【现病史】\n患者自诉近 3 天反复出现上腹部隐痛，空腹时加重，进食后可稍缓解，偶伴反酸烧心；无发热、呕血及黑便。昨日院外自服奥美拉唑 2 粒。\n\n【既往史】\n未提及\n\n【过敏史 / 个人史 / 家族史】\n青霉素皮试阳性（禁用青霉素）；个人史及家族史未提及。\n\n【初步印象与待核对项】\n- ⚠️ 需人工核对：院外奥美拉唑具体规格剂量。',
+  },
+  {
+    fileId: 'mock_03',
+    name: '十二月大组会纪要.md',
+    category: 'meeting',
+    categoryLabel: '会议纪要 / 日报',
+    ext: '.md',
+    size: 4620,
+    mtimeMs: now - 3 * 3600 * 1000,
+    session: 'WorkBuddy/2026-12-15-11-41-07',
+    isImage: false,
+    isRead: true,
+    snippet: '一、学术汇报进度；二、实验室管理与外部门户发布；三、项目待办清单……',
+    previewText:
+      '# 十二月大组会纪要\n\n- 完成 WorkBuddy 资料库云同步联调\n- 本周实验日志与模型权重归档\n- 下周前提交汇报 PPT 与测试报告',
+  },
+  {
+    fileId: 'mock_04',
+    name: 'Tailscale_云协同技术方案.pdf',
+    category: 'report',
+    categoryLabel: '文档 / 简报',
+    ext: '.pdf',
+    size: 892410,
+    mtimeMs: now - 26 * 3600 * 1000,
+    session: 'WorkBuddy/automation-2026-12-14',
+    isImage: false,
+    isRead: true,
+    snippet: 'PDF 文档：包含微信云开发定时触发器、Tailscale Funnel 隧道配置与安全隔离方案。',
+    previewText: '',
+  },
+  {
+    fileId: 'mock_05',
+    name: 'yys_schedule_1216.json',
+    category: 'archive',
+    categoryLabel: '数据 / 归档',
+    ext: '.json',
+    size: 3120,
+    mtimeMs: now - 48 * 3600 * 1000,
+    session: 'WorkBuddy/Claw',
+    isImage: false,
+    isRead: true,
+    snippet: '{"layout":"schedule","theme":"heian-night","title":"阴阳师近期活动速览"}',
+    previewText:
+      '{\n  "layout": "schedule",\n  "theme": "heian-night",\n  "title": "阴阳师 · 近期活动一图流",\n  "updated_at": "2026 · 12 · 16"\n}',
+  },
+];
+
+module.exports = {
+  MOCK_FILES,
+};

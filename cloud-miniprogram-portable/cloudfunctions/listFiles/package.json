@@ -1,0 +1,9 @@
+{
+  "name": "listFiles",
+  "version": "1.0.0",
+  "description": "分页查询云端已同步的 WorkBuddy 资料库文件、详情与未读统计",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

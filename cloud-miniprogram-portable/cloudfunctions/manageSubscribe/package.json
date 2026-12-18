@@ -1,0 +1,9 @@
+{
+  "name": "manageSubscribe",
+  "version": "1.0.0",
+  "description": "记录并查询用户一次性订阅消息可用额度",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

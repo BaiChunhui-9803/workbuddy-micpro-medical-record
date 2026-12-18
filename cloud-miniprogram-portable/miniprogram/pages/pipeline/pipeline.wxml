@@ -1,0 +1,97 @@
+<view class="pipe-wrap">
+  <!-- 云电脑 Worker 状态卡 -->
+  <view class="worker-card">
+    <view class="worker-top">
+      <view>
+        <view class="worker-title">云端 Skill 调度中台</view>
+        <view class="worker-sub">
+          <text class="dot {{worker.online ? 'online' : 'offline'}}"></text>
+          <text>{{worker.online ? '云电脑 Worker 在线' : 'Worker 待接入 / 离线'}} · {{worker.host}}</text>
+        </view>
+      </view>
+      <view class="refresh-btn" bindtap="loadJobs">{{loading ? '刷新中' : '刷新'}}</view>
+    </view>
+
+    <view class="worker-meta">
+      <text>最近心跳：{{worker.lastSeenText}}</text>
+      <text wx:if="{{worker.workerId}}">节点：{{worker.workerId}}</text>
+    </view>
+
+    <view class="stat-grid">
+      <view class="stat-box">
+        <text class="stat-num">{{counts.queued}}</text>
+        <text class="stat-lbl">排队</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num running">{{counts.running}}</text>
+        <text class="stat-lbl">加工中</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num done">{{counts.done}}</text>
+        <text class="stat-lbl">已完成</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num failed">{{counts.failed}}</text>
+        <text class="stat-lbl">失败</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 激活的 Skill 自动路由 -->
+  <view class="card sec-card">
+    <view class="sec-head">
+      <text class="sec-title">已启用 Skill 路由</text>
+      <text class="badge-on">自动触发 + 手动点选</text>
+    </view>
+    <view class="route-item" wx:for="{{routes}}" wx:key="skillName">
+      <view class="route-title">{{item.label}}</view>
+      <view class="route-desc">{{item.triggerDesc}}</view>
+    </view>
+    <view class="route-tip">
+      可在「资料库」任意文件详情页手动触发生成病历，或部署 cloud-worker/worker.py 到云电脑实现 24h 自动抢单加工。
+    </view>
+  </view>
+
+  <!-- 任务队列列表 -->
+  <view class="card sec-card">
+    <view class="sec-head">
+      <text class="sec-title">近期加工任务（{{jobs.length}}）</text>
+    </view>
+
+    <view class="job-list" wx:if="{{jobs.length > 0}}">
+      <view class="job-item" wx:for="{{jobs}}" wx:key="jobId">
+        <view class="job-head">
+          <text class="status-pill {{item.statusCls}}">{{item.statusLabel}}</text>
+          <text class="skill-pill">{{item.tplLabel}}</text>
+          <text class="job-time">{{item.timeText}}</text>
+        </view>
+        <view class="job-source" data-fileid="{{item.sourceFileId}}" bindtap="onOpenSource">
+          源文件：{{item.sourceName}}
+        </view>
+        <view class="job-artifact" wx:if="{{item.artifactName}}">
+          产物：{{item.artifactName}}
+        </view>
+        <view class="job-err" wx:if="{{item.error}}">错误：{{item.error}}</view>
+
+        <view class="job-actions">
+          <view
+            class="act-btn primary"
+            wx:if="{{item.status === 'done' && item.artifactFileId}}"
+            data-fileid="{{item.artifactFileId}}"
+            bindtap="onOpenArtifact"
+          >查看产物</view>
+          <view
+            class="act-btn warn"
+            wx:if="{{item.status === 'failed'}}"
+            data-jobid="{{item.jobId}}"
+            bindtap="onRetryJob"
+          >重试任务</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-job" wx:else>
+      暂无 Skill 加工任务。收到带“录音 / 问诊 / 病史 / MicPro”字样的文件时会自动入队，也可在文件详情页手动点击「生成门诊/住院病历」。
+    </view>
+  </view>
+</view>

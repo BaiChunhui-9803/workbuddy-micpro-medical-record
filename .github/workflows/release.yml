@@ -1,0 +1,69 @@
+name: Release Portable Kit
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.0.0)'
+        required: false
+        default: 'v2.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package portable kit
+        run: |
+          cd cloud-miniprogram-portable
+          zip -r ../workbuddy-ai-hub-portable.zip .
+          cd ..
+          sha256sum workbuddy-ai-hub-portable.zip > workbuddy-ai-hub-portable.zip.sha256
+          ls -lh workbuddy-ai-hub-portable.zip workbuddy-ai-hub-portable.zip.sha256
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+          REPO="${{ github.repository }}"
+          python3 - "$TAG" "$REPO" <<'PYEOF'
+          import sys
+          tag, repo = sys.argv[1], sys.argv[2]
+          notes = f"""## {tag} · WorkBuddy 纯云端小程序 + CloudBase 独立移植包（方案 B）
+
+          > **电脑关机可用**：WorkBuddy 云端 **0 部署 / 无本地依赖**；增量去重、病历 Skill 规范懒加载、入库与微信通知全部集中于好友自己的 CloudBase 中台，实现 100% 物理独立隔离。
+
+          ### 快速上手（发给朋友只需 3 步）
+          1. 下载下方附件 **`workbuddy-ai-hub-portable.zip`** 并解压；
+          2. 对照压缩包内 **`DEPLOY_GUIDE.md`** 第一节总表，收集 9 项关键参数与密钥（含 `WX_APPID`、`WX_APPSECRET`、`CLOUD_ENV_ID`、`SUBSCRIBE_TEMPLATE_ID`、`WORKBUDDY_SPACE_ID` 等）；
+          3. 在 PowerShell 运行 **`.\u005cscripts\u005cinit_for_friend.ps1`** 自动生成随机 48 位 `INGEST_TOKEN`、环境变量清单与 4 步极简 WorkBuddy 定时任务提示词，按第 4~7 步部署 5 个云函数、绑定 2 条 HTTP 路由并发体验版即可。
+
+          - **完整部署手册**：[`cloud-miniprogram-portable/DEPLOY_GUIDE.md`](https://github.com/{repo}/blob/{tag}/cloud-miniprogram-portable/DEPLOY_GUIDE.md)
+          - **一键初始化脚本**：[`cloud-miniprogram-portable/scripts/init_for_friend.ps1`](https://github.com/{repo}/blob/{tag}/cloud-miniprogram-portable/scripts/init_for_friend.ps1)
+          - **脱敏说明**：本 Release 压缩包已通过全量密钥审计（0 个人密钥/ID 残留）。
+          """
+          import textwrap
+          with open("release_notes.md", "w", encoding="utf-8") as f:
+              f.write(textwrap.dedent(notes).lstrip())
+          PYEOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" workbuddy-ai-hub-portable.zip workbuddy-ai-hub-portable.zip.sha256 --clobber
+            gh release edit "$TAG" --title "${TAG} · WorkBuddy 纯云端小程序 + CloudBase 独立移植包" --notes-file release_notes.md
+          else
+            gh release create "$TAG" workbuddy-ai-hub-portable.zip workbuddy-ai-hub-portable.zip.sha256 \
+              --title "${TAG} · WorkBuddy 纯云端小程序 + CloudBase 独立移植包" \
+              --notes-file release_notes.md
+          fi

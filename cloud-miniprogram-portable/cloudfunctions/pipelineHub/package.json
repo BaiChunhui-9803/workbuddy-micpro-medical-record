@@ -1,0 +1,9 @@
+{
+  "name": "pipelineHub",
+  "version": "1.0.0",
+  "description": "云电脑 / Skill 自动化流水线调度中枢与双通道消息测试入口",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

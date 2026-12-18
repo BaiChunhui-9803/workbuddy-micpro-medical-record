@@ -1,0 +1,62 @@
+<view class="detail-wrap" wx:if="{{file}}">
+  <view class="card header-card">
+    <view class="tag-row">
+      <text class="cat-badge">{{file.categoryLabel}}</text>
+      <text class="ext-badge">{{extUpper}}</text>
+      <text class="art-badge" wx:if="{{file.isArtifact}}">Skill 产物</text>
+    </view>
+    <view class="file-title">{{file.name}}</view>
+    <view class="meta-grid">
+      <view class="meta-item">来源会话：{{file.session}}</view>
+      <view class="meta-item">更新时间：{{timeText}}</view>
+      <view class="meta-item">文件大小：{{sizeText}}</view>
+    </view>
+  </view>
+
+  <!-- 图片预览区（一图流 / 截图） -->
+  <view class="card preview-card" wx:if="{{file.isImage}}">
+    <view class="section-title">高清图片预览（点击可放大保存/转发）</view>
+    <image
+      wx:if="{{tempFileURL}}"
+      class="preview-img"
+      src="{{tempFileURL}}"
+      mode="widthFix"
+      bindtap="onPreviewImage"
+    />
+    <view class="mock-img-tip" wx:else>
+      示例模式暂无云端图片链接；部署云存储后此处可直接高清预览与长按转发。
+    </view>
+  </view>
+
+  <!-- 文本 / Markdown / JSON 阅读区 -->
+  <view class="card text-card" wx:if="{{previewText}}">
+    <view class="text-head">
+      <text class="section-title">内容预览</text>
+      <view class="copy-btn" bindtap="onCopyText">一键复制全文</view>
+    </view>
+    <scroll-view class="text-scroll" scroll-y>
+      <text class="text-body" selectable>{{previewText}}</text>
+    </scroll-view>
+  </view>
+
+  <!-- 原生文档打开（PDF / DOCX / XLSX） -->
+  <view class="action-bar" wx:if="{{file.cloudFileId && !file.isImage}}">
+    <view class="btn-primary" bindtap="onOpenDocument">用微信原生打开 / 转发文档</view>
+  </view>
+
+  <!-- Skill 自动化加工触发卡 -->
+  <view class="card skill-card" wx:if="{{!file.isImage}}">
+    <view class="section-title">Skill 自动化加工（推送至云电脑流水线）</view>
+    <view class="skill-desc">
+      手动下发任务到云端 ai_jobs 队列，由云电脑 Worker 调用 medical-record Skill 生成纯文本病历产物并自动推送提醒。
+    </view>
+    <view class="skill-actions">
+      <view class="skill-btn" data-template="outpatient" bindtap="onTriggerMedicalSkill">
+        生成门诊病历
+      </view>
+      <view class="skill-btn ghost" data-template="inpatient" bindtap="onTriggerMedicalSkill">
+        生成住院病历
+      </view>
+    </view>
+  </view>
+</view>

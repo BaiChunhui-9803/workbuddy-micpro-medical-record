@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pipeline/pipeline",
+    "pages/detail/detail",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundColor": "#F2F5F8",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0F4C5C",
+    "navigationBarTitleText": "WorkBuddy 资料库",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#0F766E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "资料库"
+      },
+      {
+        "pagePath": "pages/pipeline/pipeline",
+        "text": "流水线"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "同步与推送"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,64 @@
+<view class="settings-wrap">
+  <!-- 双通道新文件推送配置 -->
+  <view class="card sec-card">
+    <view class="sec-head">
+      <text class="sec-title">双通道新文件推送通知</text>
+      <text class="quota-pill">{{wechatEnabled || webhookEnabled ? '推送已开启' : '推送已关闭'}}</text>
+    </view>
+    <view class="ch-list">
+      <view class="ch-switch-row">
+        <view class="ch-info">
+          <text class="ch-name">1. 微信服务通知</text>
+          <text class="ch-sub" wx:if="{{wechatEnabled}}">余量 {{quota}} 次 · {{canSilentRenew ? '浏览/刷新时自动无感续期' : '勾选“总是保持”后可自动无感续期'}}</text>
+          <text class="ch-sub" wx:else>已暂停发送（保留 {{quota}} 次额度）</text>
+        </view>
+        <switch checked="{{wechatEnabled}}" color="#0F766E" bindchange="onToggleWechatPush" />
+      </view>
+      <view class="ch-switch-row">
+        <view class="ch-info">
+          <text class="ch-name">2. Webhook 永久推送（企微/飞书/钉钉）</text>
+          <text class="ch-sub" wx:if="{{notifyCfg.hasWebhook}}">{{notifyCfg.webhookProviderLabel}} 已连接 · {{webhookEnabled ? '无限次永久推送中' : '已暂停'}}</text>
+          <text class="ch-sub" wx:else>未配置 URL（企微群机器人可直接在微信收消息，无限次不漏推）</text>
+        </view>
+        <switch checked="{{webhookEnabled}}" color="#0F766E" bindchange="onToggleWebhookPush" />
+      </view>
+    </view>
+    <view class="btn-row">
+      <view class="btn-outline flex1" bindtap="onAddQuota">手动补充额度 ({{quota}})</view>
+      <view class="btn-outline flex1" bindtap="onTestNotify">{{testingNotify ? '发送中...' : '发送测试推送'}}</view>
+    </view>
+  </view>
+
+  <!-- 双云同步状态诊断 -->
+  <view class="card sec-card">
+    <view class="sec-head">
+      <text class="sec-title">双云同步状态诊断（电脑关机可用）</text>
+    </view>
+    <view class="sec-desc">
+      主方案由 WorkBuddy 云端沙箱直接推流到云函数 ingestWorkBuddy，全程不依赖电脑开机；下方也可按需检测可选的 Tailscale 本机扩展网桥。
+    </view>
+    <view class="btn-primary" bindtap="onCheckCloudStatus">
+      {{checkingCloud ? '查询中...' : '查看云端同步状态与统计'}}
+    </view>
+    <view class="btn-outline" bindtap="onTestBridge">
+      {{testing ? '检测中...' : '检测本机 Tailscale 扩展网桥（可选）'}}
+    </view>
+    <view class="diag-box" wx:if="{{diagText}}">{{diagText}}</view>
+  </view>
+
+  <!-- 内置分类规则参考 -->
+  <view class="card sec-card">
+    <view class="sec-head">
+      <text class="sec-title">当前内置文件分类模板（5 类）</text>
+    </view>
+    <view class="rule-list">
+      <view class="rule-item" wx:for="{{rules}}" wx:key="label">
+        <text class="rule-label">{{item.label}}</text>
+        <text class="rule-desc">{{item.desc}}</text>
+      </view>
+    </view>
+    <view class="tip-foot">
+      纯云端模式可在 cloud-sync/WORKBUDDY_CLOUD_AUTOMATION_PROMPT.md 中自由增删分类规则。
+    </view>
+  </view>
+</view>
